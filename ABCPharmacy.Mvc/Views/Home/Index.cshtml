@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Medicine Tracker";
+}
+
+<section class="app-shell" data-api-base-url="@ViewData["ApiBaseUrl"]">
+    <div class="page-heading">
+        <div>
+            <h1>Medicine Tracker</h1>
+            <p>Maintain medicine stock and sale records for ABC Pharmacy.</p>
+        </div>
+        <div class="legend">
+            <span><i class="status-dot expiring"></i> Expiry under 30 days</span>
+            <span><i class="status-dot low-stock"></i> Stock under 10</span>
+        </div>
+    </div>
+
+    <div id="alert" class="alert d-none" role="alert"></div>
+
+    <div class="toolbar">
+        <label class="search-box">
+            <span>Search medicine</span>
+            <input id="searchInput" class="form-control" type="search" placeholder="Enter medicine name" autocomplete="off" />
+        </label>
+        <button id="refreshButton" class="btn btn-outline-primary" type="button">Refresh</button>
+    </div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Available Medicines</h2>
+        </div>
+        <div class="table-responsive">
+            <table class="table medicine-grid align-middle">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Expiry Date</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Brand</th>
+                    </tr>
+                </thead>
+                <tbody id="medicineRows">
+                    <tr>
+                        <td colspan="5">Loading medicines...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="work-grid">
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Add Medicine</h2>
+            </div>
+            <form id="medicineForm" class="form-grid">
+                <label>
+                    <span>Full Name</span>
+                    <input name="fullName" class="form-control" type="text" required />
+                </label>
+                <label>
+                    <span>Brand</span>
+                    <input name="brand" class="form-control" type="text" required />
+                </label>
+                <label>
+                    <span>Expiry Date</span>
+                    <input name="expiryDate" class="form-control" type="date" required />
+                </label>
+                <label>
+                    <span>Quantity</span>
+                    <input name="quantity" class="form-control" type="number" min="0" step="1" required />
+                </label>
+                <label>
+                    <span>Price</span>
+                    <input name="price" class="form-control" type="number" min="0" step="0.01" required />
+                </label>
+                <label class="span-2">
+                    <span>Notes</span>
+                    <textarea name="notes" class="form-control" rows="3"></textarea>
+                </label>
+                <button class="btn btn-primary span-2" type="submit">Add Medicine</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Record Sale</h2>
+            </div>
+            <form id="saleForm" class="form-grid">
+                <label class="span-2">
+                    <span>Medicine</span>
+                    <select id="saleMedicine" name="medicineId" class="form-select" required></select>
+                </label>
+                <label class="span-2">
+                    <span>Sale Quantity</span>
+                    <input name="quantity" class="form-control" type="number" min="1" step="1" required />
+                </label>
+                <button class="btn btn-success span-2" type="submit">Record Sale</button>
+            </form>
+
+            <div class="sales-list">
+                <h3>Recent Sales</h3>
+                <ul id="saleRows"></ul>
+            </div>
+        </section>
+    </div>
+</section>

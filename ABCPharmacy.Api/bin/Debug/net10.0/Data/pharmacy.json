@@ -1,0 +1,34 @@
+{
+  "nextMedicineId": 4,
+  "nextSaleId": 1,
+  "medicines": [
+    {
+      "id": 1,
+      "fullName": "Paracetamol 500mg",
+      "notes": "Pain relief and fever reducer.",
+      "expiryDate": "2026-09-07",
+      "quantity": 40,
+      "price": 25.50,
+      "brand": "ABC Care"
+    },
+    {
+      "id": 2,
+      "fullName": "Cetirizine 10mg",
+      "notes": "Antihistamine tablet.",
+      "expiryDate": "2027-04-18",
+      "quantity": 8,
+      "price": 14.75,
+      "brand": "AllerFree"
+    },
+    {
+      "id": 3,
+      "fullName": "Amoxicillin 250mg",
+      "notes": "Antibiotic capsule.",
+      "expiryDate": "2027-01-18",
+      "quantity": 25,
+      "price": 62.00,
+      "brand": "MediPlus"
+    }
+  ],
+  "sales": []
+}
